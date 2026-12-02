@@ -1,0 +1,99 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(0,194,181,.22), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(238,227,204,.16), transparent 50%),
+    linear-gradient(135deg, #101010 0%, #0B2E2B 55%, #00837B 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: #FFFDF8;
+  border-radius: 24px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 32px 80px rgba(0,0,0,.4);
+  animation: pop 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.login-brand-icon {
+  width: 48px;
+  height: 48px;
+  background: #00C2B5;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #151515;
+  box-shadow: 0 4px 18px rgba(0,194,181,.4);
+}
+
+.login-brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #151515;
+}
+
+.login-brand-sub {
+  font-size: 11px;
+  color: #8C8474;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.login-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #151515;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  color: #6E6759;
+  margin-bottom: 28px;
+}
+
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+
+.login-error {
+  background: #FDECEA;
+  border: 1px solid rgba(220,38,38,.2);
+  color: #dc2626;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #8C8474;
+}
+
+.login-footer button {
+  background: none;
+  border: none;
+  color: #00837B;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.login-footer button:hover { color: #151515; }

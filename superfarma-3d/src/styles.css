@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+  background: #F5EFE2;
+}
+
+.app-root { position: relative; width: 100vw; height: 100vh; }
+
+canvas { display: block; }
+
+/* ── Ubicación automática ── */
+.ui-location {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(21, 21, 21, 0.88);
+  color: #EEE3CC;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .ui-location {
+    top: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}

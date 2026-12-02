@@ -5,6 +5,8 @@ node_modules/
 # ─── Build outputs ───
 frontend/dist/
 frontend/build/
+superfarma-3d/dist/
+superfarma-3d/build/
 
 # ─── Environment variables ───
 .env
@@ -38,6 +40,9 @@ desktop.ini
 *.ntvs*
 *.njsproj
 *.sln
+
+# ─── Herramientas locales (contienen rutas/tokens) ───
+.claude/
 
 # ─── Vite / build cache ───
 frontend/.vite/

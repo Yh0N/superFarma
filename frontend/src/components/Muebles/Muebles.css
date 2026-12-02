@@ -1,0 +1,262 @@
+/* ═══ Muebles — Tema "Marfil & Turquesa" ═══════════════════════════════════
+   marfil #EEE3CC · tinta #151515 · turquesa #00C2B5 (deep #00837B) ·
+   estante = tinta · abierto = turquesa profundo · vitrina/bodega = turquesa */
+
+.muebles-page { display: flex; flex-direction: column; gap: 24px; }
+
+/* ── Create card ── */
+.mueble-create-card {
+  background: #FFFDF8; border-radius: 16px;
+  border: 1px solid rgba(239,230,210,.6);
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
+  padding: 22px 24px; position: relative; overflow: hidden;
+}
+.mueble-create-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(239,230,210,.35), transparent 55%);
+}
+.mueble-create-title {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Inter','Plus Jakarta Sans',sans-serif; font-size: 20px; font-weight: 600;
+  color: #151515; margin-bottom: 18px; position: relative;
+}
+.mueble-create-title .material-symbols-outlined {
+  color: white; background: #151515;
+  border-radius: 10px; padding: 7px; font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0,194,181,.3);
+}
+
+.mueble-tipo-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; position: relative; }
+.mueble-tipo-btn {
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px;
+  padding: 14px 16px; border: 1.5px solid #DCD2BC; border-radius: 12px;
+  background: #FFFDF8; font-family: inherit; font-size: 13px; font-weight: 700;
+  color: #4A463D; cursor: pointer; transition: all .16s ease;
+}
+.mueble-tipo-btn .material-symbols-outlined { font-size: 30px; color: #151515; }
+.mueble-tipo-btn small { font-size: 11px; font-weight: 500; color: #7A7364; }
+.mueble-tipo-btn:hover { border-color: #151515; background: rgba(239,230,210,.4); transform: scale(1.02); }
+.mueble-tipo-btn:active { transform: scale(.97); }
+.mueble-tipo-btn.active {
+  border-color: #151515; color: white;
+  background: #151515; box-shadow: 0 6px 16px rgba(0,194,181,.3);
+}
+.mueble-tipo-btn.active .material-symbols-outlined { color: white; }
+.mueble-tipo-btn.active small { color: rgba(255,255,255,.75); }
+.mueble-create-form input { font-family: inherit; font-size: 14px; }
+.mueble-create-form input:focus {
+  border-color: #151515 !important; box-shadow: 0 0 0 3px rgba(0,194,181,.12) !important;
+}
+
+/* ── Columnas ── */
+.muebles-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.muebles-cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1200px) { .muebles-cols-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .muebles-cols, .muebles-cols-4 { grid-template-columns: 1fr; } }
+
+.muebles-col { display: flex; flex-direction: column; gap: 12px; }
+.muebles-col-header {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Inter','Plus Jakarta Sans',sans-serif; font-size: 15px; font-weight: 700;
+  padding: 10px 14px; border-radius: 12px; color: #EEE3CC;
+}
+.muebles-col-header.estante { background: #151515;      box-shadow: 0 4px 14px rgba(21,21,21,.25); }
+.muebles-col-header.abierto { background: #00837B;      box-shadow: 0 4px 14px rgba(0,131,123,.28); }
+.muebles-col-header.vitrina  { background: #00A79C; color: #151515; box-shadow: 0 4px 14px rgba(0,167,156,.28); }
+.muebles-col-header.bodega   { background: #00C2B5; color: #151515; box-shadow: 0 4px 14px rgba(0,194,181,.3); }
+.muebles-col-header .material-symbols-outlined { font-size: 21px; }
+.muebles-col-count {
+  margin-left: auto; background: rgba(21,21,21,.18); border-radius: 999px;
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+.muebles-col-header.estante .muebles-col-count,
+.muebles-col-header.abierto .muebles-col-count { background: rgba(238,227,204,.16); }
+.muebles-col-header.vitrina .muebles-col-count,
+.muebles-col-header.bodega .muebles-col-count { background: rgba(255,253,248,.5); color: #151515; }
+.muebles-empty {
+  text-align: center; padding: 24px; color: #7A7364; font-size: 13px; font-weight: 500;
+  background: #FFFDF8; border-radius: 12px; border: 1.5px dashed #DCD2BC;
+}
+
+/* ── Mueble card ── */
+.mueble-card {
+  background: #FFFDF8; border-radius: 12px;
+  border: 1px solid #DCD2BC;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  overflow: hidden; transition: box-shadow .18s, transform .18s;
+}
+.mueble-card:hover { box-shadow: 0 8px 24px rgba(0,194,181,.12); transform: translateY(-1px); }
+
+.mueble-card-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid #E7DCC4;
+}
+.mueble-card-icontype {
+  width: 40px; height: 40px; border-radius: 10px; flex: 0 0 40px;
+  display: flex; align-items: center; justify-content: center; color: #EEE3CC;
+}
+.mueble-card-icontype .material-symbols-outlined { font-size: 20px; }
+.mueble-card-icontype-estante { background: #151515; }
+.mueble-card-icontype-abierto { background: #00837B; }
+.mueble-card-icontype-vitrina  { background: #00A79C; color: #151515; }
+.mueble-card-icontype-bodega   { background: #00C2B5; color: #151515; }
+.mueble-card-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mueble-card-nombre { font-size: 15px; font-weight: 700; color: #151515; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mueble-card-meta   { font-size: 10px; font-weight: 600; color: #7A7364; text-transform: uppercase; letter-spacing: .04em; }
+
+.mueble-icon-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid #DCD2BC;
+  background: #FFFDF8; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #4A463D; transition: all .14s ease;
+}
+.mueble-icon-btn:hover { background: #EBE2CE; color: #151515; }
+.mueble-icon-btn:active { transform: scale(.92); }
+.mueble-icon-btn-danger { color: #ba1a1a; border-color: rgba(186,26,26,.3); }
+.mueble-icon-btn-danger:hover { background: #FFD9D3; color: #ba1a1a; }
+
+/* ══ Muebles dibujados ══════════════════════════════════════════════════════ */
+.furn-body {
+  padding: 12px 14px 14px;
+  background:
+    radial-gradient(circle at 90% -10%, rgba(239,230,210,.35), transparent 55%),
+    linear-gradient(180deg,#FFFDF8,#F6F0E1);
+}
+
+.furn-bar {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 7px 10px; min-height: 26px; border-radius: 8px;
+}
+.furn-bar-head { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.furn-bar-label { font-size: 11px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.furn-bar-count {
+  background: rgba(0,194,181,.12); color: #151515; border-radius: 999px; padding: 0 6px;
+  font-size: 9px; font-weight: 700; line-height: 1.5;
+}
+.furn-bar-empty { font-size: 10px; font-style: italic; font-weight: 500; }
+.furn-bar-prods { display: flex; gap: 4px; flex-wrap: wrap; overflow: hidden; flex: 1; justify-content: center; }
+.furn-prod {
+  font-size: 10px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  background: #EFE6D2; color: #151515;
+}
+
+/* ── Estante (con cajones) y abierto ── */
+.furn-stack { display: flex; flex-direction: column; gap: 5px; }
+.mueble-card-estante .furn-tope,
+.mueble-card-abierto .furn-tope {
+  background: #151515; color: #EEE3CC;
+  justify-content: center; box-shadow: 0 2px 8px rgba(21,21,21,.22);
+  font-weight: 700;
+}
+.mueble-card-estante .furn-tope .furn-bar-empty,
+.mueble-card-abierto .furn-tope .furn-bar-empty { color: rgba(238,227,204,.7); }
+.mueble-card-estante .furn-repisa,
+.mueble-card-abierto .furn-repisa {
+  background: #FFFDF8; border: 1px solid #DCD2BC;
+}
+.mueble-card-estante .furn-repisa .furn-bar-label,
+.mueble-card-abierto .furn-repisa .furn-bar-label { color: #151515; }
+.mueble-card-estante .furn-cajon {
+  background: #F2EBDB; border: 1px solid #DCD2BC;
+}
+.mueble-card-estante .furn-cajon .furn-bar-label { color: #151515; }
+.mueble-card-estante .furn-cajon .furn-bar-label::before { content: '▤ '; color: #151515; }
+
+/* ── Vitrina ── */
+.furn-vitrina {
+  background: #EBE2CE; border-radius: 10px; padding: 3px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.furn-nivel {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: #FFFDF8; border-radius: 7px;
+}
+.furn-nivel .furn-bar-label { color: #151515; min-width: 62px; }
+.furn-nivel-base {
+  background-color: #EFE6D2;
+  background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgba(0,194,181,.08) 10px 20px);
+}
+
+/* ── Bodega (una sola ubicación) ── */
+.furn-bodega-single {
+  padding: 10px 12px; border-radius: 10px; min-height: 48px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(0,167,156,.12), transparent 60%),
+    #fff;
+  border: 1px solid #DCD2BC;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.furn-bodega-single .furn-bar-label { color: #151515; font-size: 12px; font-weight: 700; }
+
+/* ── Badge de ubicación (tabla) ── */
+.ubicacion-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 600;
+  white-space: nowrap;
+}
+.ubicacion-badge-estante,
+.ubicacion-badge-abierto,
+.ubicacion-badge-vitrina { background: #EFE6D2; color: #151515; }
+.ubicacion-badge-bodega   { background: #DDF5F2; color: #151515; }
+.ubicacion-badge .material-symbols-outlined { font-size: 13px; }
+
+/* ── Selector de ubicación en el formulario ── */
+.mueble-picker { display: flex; flex-direction: column; gap: 8px; }
+.mueble-picker-row { display: flex; gap: 10px; }
+.mueble-picker-row select { flex: 1; }
+.seccion-btns { display: grid; gap: 6px; }
+.seccion-btns-3 { grid-template-columns: repeat(3, 1fr); }
+.seccion-btns-4 { grid-template-columns: repeat(4, 1fr); }
+.seccion-btns-5 { grid-template-columns: repeat(3, 1fr); }
+.seccion-btns-6 { grid-template-columns: repeat(3, 1fr); }
+.seccion-btns-8 { grid-template-columns: repeat(4, 1fr); }
+.seccion-btn {
+  padding: 8px 4px; border: 1.5px solid #DCD2BC; border-radius: 9px;
+  background: #FFFDF8; font-family: inherit; font-size: 11px; font-weight: 600;
+  color: #4A463D; cursor: pointer; text-align: center; line-height: 1.2; transition: all .13s ease;
+}
+.seccion-btn:hover  { border-color: #151515; background: #EFE6D2; color: #151515; transform: translateY(-1px); }
+.seccion-btn:active { transform: scale(.94); }
+.seccion-btn.active {
+  background: #151515; border-color: #151515;
+  color: white; box-shadow: 0 3px 10px rgba(0,194,181,.3);
+}
+.seccion-btn-clear  { background: #EFE6D2; color: #151515; border-color: #DCD2BC; }
+.seccion-btn-clear:hover { background: #BFEDE8; color: #151515; border-color: #151515; }
+.mueble-picker-none { font-size: 12px; color: #7A7364; font-style: italic; padding: 8px 0; }
+
+/* ══ Resaltado al llegar desde Punto de Venta (Buscar) ═══════════════════════ */
+@keyframes mueble-focus-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,194,181,.45); }
+  70%  { box-shadow: 0 0 0 14px rgba(0,194,181,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,194,181,0); }
+}
+.mueble-card-focus {
+  border-color: #151515;
+  animation: mueble-focus-pulse 1.1s ease-out 3;
+  box-shadow: 0 0 0 3px rgba(0,194,181,.25);
+}
+.furn-bar-focus {
+  outline: 2px solid #151515; outline-offset: -2px;
+  background: #EFE6D2 !important; border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(0,194,181,.18);
+}
+.furn-prod-focus {
+  background: #151515 !important; color: #fff !important;
+  box-shadow: 0 2px 8px rgba(0,194,181,.45);
+}
+
+/* ══ Responsive (prioridad móvil) ══ */
+@media (max-width: 640px) {
+  .muebles-page { gap: 16px; }
+  .mueble-create-card { padding: 16px; }
+  .mueble-create-title { font-size: 17px; margin-bottom: 14px; }
+  .mueble-tipo-btns { gap: 8px; }
+  .mueble-tipo-btn { padding: 10px 6px; font-size: 11px; }
+  .mueble-tipo-btn .material-symbols-outlined { font-size: 24px; }
+  .mueble-tipo-btn small { font-size: 9px; }
+  .mueble-card-header { padding: 12px; }
+  .furn-body { padding: 10px; }
+  .mueble-picker-row { flex-direction: column; }
+}
