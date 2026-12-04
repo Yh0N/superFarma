@@ -96,11 +96,9 @@ export default function Sidebar({ activePage = 'dashboard', onNavigate, open = f
             <div className="sidebar-user-role">{user?.rol || 'Usuario'}</div>
           </div>
           <button
+            className="sidebar-logout"
             title="Cerrar sesión"
             onClick={logout}
-            style={{ background:'none', border:'none', cursor:'pointer', color:'rgba(238,227,204,.5)', padding:4, borderRadius:8, display:'flex', alignItems:'center', transition:'color .15s' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'rgba(238,227,204,.95)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(238,227,204,.5)'}
           >
             <span className="material-symbols-outlined" style={{ fontSize:18 }}>logout</span>
           </button>
