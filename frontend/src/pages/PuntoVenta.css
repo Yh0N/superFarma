@@ -36,12 +36,12 @@
 .pos-scan-open:hover { background: #EFE6D2; border-color: #151515; box-shadow: 0 3px 12px rgba(0,194,181,.15); }
 .pos-scan-open:active { transform: scale(.94); }
 
-/* ── Escáner inline (widget abajo a la izquierda) ── */
+/* ── Escáner inline (en el flujo, debajo de la barra de opciones) ── */
 .scanner-inline {
-  position: fixed; right: 16px; bottom: 16px; z-index: 60;
-  width: 300px; box-sizing: border-box;
+  position: relative; width: 340px; max-width: 100%;
+  margin: 0 0 2px;
   background: #FFFDF8; border: 1.5px solid #DCD2BC; border-radius: 16px;
-  padding: 12px; box-shadow: 0 12px 40px rgba(21,21,21,.18);
+  padding: 12px; box-shadow: 0 2px 12px rgba(122,115,100,.12);
   animation: posIn .18s ease;
 }
 .scanner-inline .scanner-viewport {
@@ -69,7 +69,7 @@
 }
 .scanner-inline input:focus { background: #FFFDF8; border-color: #151515; box-shadow: 0 0 0 3px rgba(0,194,181,.12); }
 .scanner-inline .scanner-inline-mid { font-size: 10px; margin: 6px 0 2px; }
-@media (max-width: 640px) { .scanner-inline { right: 16px; left: 16px; width: auto; } }
+@media (max-width: 640px) { .scanner-inline { width: 100%; } }
 
 /* ── Buscador ── */
 .pos-search-wrap { position: relative; }
@@ -325,7 +325,7 @@
   .pos-page { gap: 14px; }
   .pos-left { gap: 12px; }
 
-  .scanner-inline { bottom: 10px; max-height: 62vh; overflow-y: auto; }
+  .scanner-inline { width: 100%; }
   .scanner-inline .scanner-viewport { max-height: 120px; }
   .scanner-inline-close { display: inline-flex; }
 
