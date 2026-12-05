@@ -38,8 +38,8 @@
 
 .dash-chart-card {
   background: #FFFDF8; border-radius: 20px; padding: 20px 22px;
-  border: 1px solid rgba(226,232,240,.8);
-  box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  border: 1px solid #DCD2BC;
+  box-shadow: 0 2px 10px rgba(122,115,100,.10);
 }
 .dash-chart-wide { /* just takes up more space */ }
 .dash-chart-title {

@@ -36,7 +36,8 @@ html, body, #root { height: 100%; font-family: 'Inter','Plus Jakarta Sans',syste
     radial-gradient(120% 55% at 0% 0%, rgba(0,194,181,.07), transparent 62%),
     #EEE3CC;
   padding: 0 0 24px; position: relative; overflow: hidden;
-  border-right: 1px solid #DCD2BC;
+  border-right: 1px solid #C9BEA5;
+  box-shadow: 0 0 24px rgba(21,21,21,.05);
   color: #0B5F58;
 }
 .sidebar-brand {
@@ -56,7 +57,7 @@ html, body, #root { height: 100%; font-family: 'Inter','Plus Jakarta Sans',syste
 .sidebar-brand-text span:first-child  { font-family: 'Inter','Plus Jakarta Sans',sans-serif; font-size: 17px; font-weight: 700; color: #151515; letter-spacing: -.01em; }
 .sidebar-brand-text span:last-child   { font-size: 10px; color: #7A6F5B; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
 
-.sidebar-section-label { font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #A0937C; padding: 14px 20px 6px; position: relative; z-index: 1; }
+.sidebar-section-label { font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8A7C63; padding: 14px 20px 6px; position: relative; z-index: 1; }
 
 .sidebar-nav    { list-style: none; display: flex; flex-direction: column; gap: 2px; padding: 0 12px; position: relative; z-index: 1; }
 .sidebar-nav li a {
@@ -72,6 +73,10 @@ html, body, #root { height: 100%; font-family: 'Inter','Plus Jakarta Sans',syste
   background: #151515; color: #00C2B5;
   box-shadow: 0 6px 18px rgba(21,21,21,.22);
   font-weight: 800;
+}
+.sidebar-nav li a.active::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 22px; border-radius: 0 3px 3px 0; background: #00C2B5;
 }
 .sidebar-nav li a.active .material-symbols-outlined { color: #00C2B5; }
 
@@ -101,7 +106,7 @@ html, body, #root { height: 100%; font-family: 'Inter','Plus Jakarta Sans',syste
 .topbar {
   display: flex; align-items: center; gap: 16px;
   padding: 0 32px; height: 64px; flex-shrink: 0;
-  background: rgba(246,240,225,.86); backdrop-filter: blur(20px);
+  background: #FFFDF8;
   border-bottom: 1px solid #DCD2BC;
   position: sticky; top: 0; z-index: 50;
 }
@@ -149,7 +154,7 @@ html, body, #root { height: 100%; font-family: 'Inter','Plus Jakarta Sans',syste
   background: #FFFDF8; border-radius: 16px;
   padding: 18px 20px 16px;
   border: 1px solid #DCD2BC;
-  box-shadow: 0 1px 3px rgba(21,21,21,.05);
+  box-shadow: 0 2px 10px rgba(122,115,100,.10);
   position: relative; overflow: hidden; transition: all .2s;
 }
 .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(21,21,21,.09); }
